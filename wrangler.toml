@@ -1,0 +1,19 @@
+name = "hexkit-landing"
+main = "src/worker/index.ts"
+compatibility_date = "2025-05-01"
+
+# Static assets (the built Vite site) are served by the Worker via the
+# ASSETS binding. SPA-style fallback returns index.html for unknown paths,
+# while the Worker still owns /api/* for future license endpoints.
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[observability]
+enabled = true
+
+# Custom domain — uncomment and set after adding the zone in Cloudflare:
+# [[routes]]
+# pattern = "hexkit.app"
+# custom_domain = true
