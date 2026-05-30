@@ -39,6 +39,8 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       "HTML entities",
       "JWT debugger",
       "Backslash escape",
+      "Luhn checker",
+      "BER-TLV / EMV decoder",
     ],
   },
   {
@@ -63,6 +65,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       "QR code",
       "Lorem ipsum",
       "X.509 certificate",
+      "Test credit card numbers",
     ],
   },
   {
