@@ -10,6 +10,11 @@ account_id = "5cb875e2cc98a7b1837b1d22ee06cbc1"
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "single-page-application"
+# Serve prerendered pages at their canonical, slash-free URL (e.g.
+# /tools/json-formatter → /tools/json-formatter/index.html, 200). The
+# trailing-slash variant 301-redirects here, matching the <link rel=canonical>
+# the prerender writes.
+html_handling = "drop-trailing-slash"
 
 [observability]
 enabled = true
