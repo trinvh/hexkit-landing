@@ -5,7 +5,7 @@ import { GITHUB_URL, GithubMark, RELEASES_URL, Wordmark } from "../lib/shared";
 
 const NAV_LINKS: { label: string; to: string }[] = [
   { label: "Features", to: "/#features" },
-  { label: "Tools", to: "/#tools" },
+  { label: "Tools", to: "/tools" },
   { label: "Demo", to: "/demo" },
 ];
 
@@ -104,7 +104,7 @@ function Footer() {
           <Link to="/#features" className="transition-colors hover:text-fg">
             Features
           </Link>
-          <Link to="/#tools" className="transition-colors hover:text-fg">
+          <Link to="/tools" className="transition-colors hover:text-fg">
             Tools
           </Link>
           <Link to="/demo" className="transition-colors hover:text-fg">

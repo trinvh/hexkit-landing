@@ -16,6 +16,8 @@ import {
 import { Link } from "react-router-dom";
 import { TOOL_CATEGORIES, type Tool, type ToolCategory } from "../data";
 import { RELEASES_URL, TOOL_COUNT } from "../lib/shared";
+import { demoMeta, toolPath } from "../lib/seo";
+import { useHead } from "../lib/useHead";
 
 interface Entry {
   id: string;
@@ -29,6 +31,7 @@ interface Group {
 }
 
 export function Demo() {
+  useHead(demoMeta());
   const allEntries = useMemo<Entry[]>(
     () =>
       TOOL_CATEGORIES.flatMap((category) =>
@@ -442,6 +445,13 @@ function SectionCard({
         <p className="text-sm leading-relaxed text-fg-muted">
           {entry.tool.description}
         </p>
+        <Link
+          to={toolPath(entry.tool.slug)}
+          className="inline-flex items-center gap-1 pt-1 text-sm font-medium text-accent transition-colors hover:text-accent-hover"
+        >
+          About {entry.tool.name}
+          <span aria-hidden>→</span>
+        </Link>
       </div>
     </article>
   );

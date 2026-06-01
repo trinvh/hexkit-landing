@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 import {
   Apple,
   MonitorDown,
@@ -17,8 +18,11 @@ import {
   RELEASES_URL,
   TOOL_COUNT,
 } from "../lib/shared";
+import { homeMeta, toolPath } from "../lib/seo";
+import { useHead } from "../lib/useHead";
 
 export function Home() {
+  useHead(homeMeta());
   return (
     <>
       <Hero />
@@ -221,11 +225,13 @@ function Tools() {
               </div>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {cat.tools.map((t) => (
-                  <li
-                    key={t.name}
-                    className="rounded-md border border-border/70 bg-surface-2/40 px-2.5 py-1 font-mono text-xs text-fg-muted"
-                  >
-                    {t.name}
+                  <li key={t.slug}>
+                    <Link
+                      to={toolPath(t.slug)}
+                      className="block rounded-md border border-border/70 bg-surface-2/40 px-2.5 py-1 font-mono text-xs text-fg-muted transition-colors hover:border-border-strong hover:text-fg"
+                    >
+                      {t.name}
+                    </Link>
                   </li>
                 ))}
               </ul>

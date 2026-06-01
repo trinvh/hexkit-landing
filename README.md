@@ -55,17 +55,51 @@ Worker name and asset binding live in [`wrangler.toml`](./wrangler.toml).
 To attach a custom domain, add the zone in your Cloudflare account and
 uncomment the `[[routes]]` block in `wrangler.toml`.
 
+## SEO & prerendering
+
+The site is a React SPA, but every route is **prerendered to static HTML at
+build time** so crawlers and link unfurlers get real content and per-page
+metadata without running any JS. Each tool gets its own page at
+`/tools/<slug>` with a unique `<title>`, meta description, canonical URL,
+Open Graph / Twitter card, JSON-LD (`SoftwareApplication`, `BreadcrumbList`,
+`FAQPage`) and on-page copy (intro, how-to, FAQ, related tools). The build
+also emits `sitemap.xml`; `robots.txt` lives in `public/`.
+
+How it fits together:
+
+- **`src/lib/seo.ts`** — the single source of truth for every page's metadata
+  and the per-tool copy. Pure (no JSX) so it is shared by the components, the
+  client `useHead` hook and the server prerender. Keyword targeting and the
+  flagship `OVERRIDES` map live here.
+- **`src/data.ts`** — the tool catalogue, now with a stable `slug` and
+  `keywords` per tool. **Never change a published slug** (it's the URL); add a
+  redirect instead.
+- **`src/entry-server.tsx` + `scripts/prerender.mjs`** — render each route with
+  `StaticRouter` and write `dist/<route>/index.html`. `main.tsx` hydrates that
+  markup on the client.
+
+`make build` runs the client build, the SSR build (`dist-ssr/`, not deployed)
+and the prerender in sequence. After adding a tool to `src/data.ts`, just
+rebuild — its page, sitemap entry and internal links are generated
+automatically.
+
 ## Project layout
 
 ```
 .
-├── index.html            # HTML shell + font preloads
+├── index.html            # HTML shell; per-page <head> is injected at build time
 ├── src/
-│   ├── main.tsx          # React entry
-│   ├── App.tsx           # Page sections (nav, hero, features, tools, pricing)
-│   ├── data.ts           # Tool/feature content
+│   ├── main.tsx          # React entry (hydrates prerendered markup)
+│   ├── App.tsx           # Route table (shared by client + prerender)
+│   ├── entry-server.tsx  # Build-time SSR entry (StaticRouter)
+│   ├── data.ts           # Tool/feature content (slug + keywords per tool)
+│   ├── pages/            # Home, Tools index, ToolPage, Demo
+│   ├── lib/seo.ts        # Per-page metadata, JSON-LD, copy generator
+│   ├── lib/useHead.ts    # Client-side <head> sync on route changes
 │   ├── index.css         # Tailwind v4 theme tokens + base styles
 │   └── worker/index.ts   # Cloudflare Worker (assets + /api/* stub)
+├── scripts/prerender.mjs # Renders every route to static HTML + sitemap.xml
+├── public/robots.txt
 ├── wrangler.toml
 └── Makefile
 ```

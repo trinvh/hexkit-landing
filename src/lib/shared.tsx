@@ -1,9 +1,13 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
-export const GITHUB_URL = "https://github.com/trinvh/hexkit";
-export const RELEASES_URL = `${GITHUB_URL}/releases`;
-export const TOOL_COUNT = "50+";
+// URLs and counts live in seo.ts (the single source of truth shared with the
+// prerender); re-export them here so existing imports keep working.
+export { GITHUB_URL, RELEASES_URL } from "./seo";
+import { TOOL_TOTAL } from "./seo";
+
+/** Display string for the tool count, e.g. "50+". */
+export const TOOL_COUNT = `${Math.floor(TOOL_TOTAL / 10) * 10}+`;
 
 export function GithubMark({ className }: { className?: string }) {
   return (
