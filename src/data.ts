@@ -5,6 +5,7 @@ import {
   Sparkles,
   Eye,
   Type,
+  ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
 
@@ -98,6 +99,19 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       { name: "QR reader", description: "Drop a QR image and read the encoded payload." },
       { name: "String inspector", description: "Character, byte, word and line counts; codepoint breakdown.", screenshot: "/screenshots/string-inspector.png" },
       { name: "ID inspector", description: "Detect the kind, version and variant of an ID (UUID, ULID, Nano ID, etc.).", screenshot: "/screenshots/id-inspector.png" },
+    ],
+  },
+  {
+    name: "Cryptography",
+    icon: ShieldCheck,
+    tools: [
+      { name: "Generate PGP key pair", description: "Mint an Ed25519 + Curve25519 OpenPGP key pair, ASCII-armored, with an optional passphrase.", screenshot: "/screenshots/pgp-keygen.png" },
+      { name: "PGP encrypt", description: "Encrypt a message to a recipient's OpenPGP public key (SEIPDv1 / AES-256).", screenshot: "/screenshots/pgp-encrypt.png" },
+      { name: "PGP decrypt", description: "Decrypt an ASCII-armored PGP message with your private key.", screenshot: "/screenshots/pgp-decrypt.png" },
+      { name: "PGP sign", description: "Produce a detached, text-normalized OpenPGP signature over a message.", screenshot: "/screenshots/pgp-sign.png" },
+      { name: "PGP verify", description: "Verify a detached OpenPGP signature against the signer's public key.", screenshot: "/screenshots/pgp-verify.png" },
+      { name: "PGP encrypt and sign", description: "Encrypt to a recipient and sign with your key in one inline-signed message.", screenshot: "/screenshots/pgp-encrypt-sign.png" },
+      { name: "PGP decrypt and verify", description: "Decrypt an inline-signed PGP message and verify the embedded signature in one step.", screenshot: "/screenshots/pgp-decrypt-verify.png" },
     ],
   },
   {
