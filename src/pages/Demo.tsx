@@ -6,7 +6,13 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { Image as ImageIcon, MonitorDown, Search, X } from "lucide-react";
+import {
+  Image as ImageIcon,
+  Menu,
+  MonitorDown,
+  Search,
+  X,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import { TOOL_CATEGORIES, type Tool, type ToolCategory } from "../data";
 import { RELEASES_URL, TOOL_COUNT } from "../lib/shared";
@@ -110,10 +116,30 @@ export function Demo() {
     if (el) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, [activeId]);
 
+  // -- Mobile drawer -------------------------------------------------------
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
+  // Lock body scroll and close on Escape while the drawer is open.
+  useEffect(() => {
+    if (!mobileNavOpen) return;
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileNavOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [mobileNavOpen]);
+
   const handleSelect = useCallback((id: string) => {
     const target = sectionRefs.current.get(id);
     if (!target) return;
     setActiveId(id);
+    // Selecting from the mobile drawer should dismiss it so the preview shows.
+    setMobileNavOpen(false);
     // Suppress scroll-spy briefly so the programmatic scroll doesn't fight
     // with the observer flipping `activeId` to a closer-but-different entry.
     isProgrammaticScroll.current = true;
@@ -123,20 +149,45 @@ export function Demo() {
     }, 600);
   }, []);
 
+  // The drawer copy keeps its own ref map so its <a> ref callbacks don't
+  // clobber the desktop sidebar's entries while both are mounted on mobile.
+  const mobileItemRefs = useRef(new Map<string, HTMLAnchorElement>());
+
+  const renderPanel = (
+    itemRefs: React.MutableRefObject<Map<string, HTMLAnchorElement>>,
+  ) => (
+    <SidebarPanel
+      query={query}
+      onQuery={setQuery}
+      groups={groups}
+      totalFiltered={filtered.length}
+      totalAll={allEntries.length}
+      activeId={activeId}
+      onSelect={handleSelect}
+      itemRefs={itemRefs}
+    />
+  );
+
   return (
     <section className="mx-auto max-w-7xl px-5 py-10 lg:py-14">
       <Heading />
+
+      <MobileNavTrigger
+        totalFiltered={filtered.length}
+        totalAll={allEntries.length}
+        onOpen={() => setMobileNavOpen(true)}
+      />
+      <MobileNavDrawer
+        open={mobileNavOpen}
+        onClose={() => setMobileNavOpen(false)}
+      >
+        {renderPanel(mobileItemRefs)}
+      </MobileNavDrawer>
+
       <div className="grid gap-8 lg:grid-cols-[320px_1fr]">
-        <Sidebar
-          query={query}
-          onQuery={setQuery}
-          groups={groups}
-          totalFiltered={filtered.length}
-          totalAll={allEntries.length}
-          activeId={activeId}
-          onSelect={handleSelect}
-          itemRefs={sidebarItemRefs}
-        />
+        <aside className="hidden lg:sticky lg:top-20 lg:block lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-hidden">
+          {renderPanel(sidebarItemRefs)}
+        </aside>
 
         <main className="min-w-0">
           {filtered.length === 0 ? (
@@ -196,7 +247,7 @@ interface SidebarProps {
   itemRefs: React.MutableRefObject<Map<string, HTMLAnchorElement>>;
 }
 
-function Sidebar({
+function SidebarPanel({
   query,
   onQuery,
   groups,
@@ -207,8 +258,7 @@ function Sidebar({
   itemRefs,
 }: SidebarProps) {
   return (
-    <aside className="lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-hidden">
-      <div className="flex h-full flex-col rounded-card border border-border bg-surface/40">
+    <div className="flex h-full max-h-full flex-col rounded-card border border-border bg-surface/40">
         <div className="border-b border-border p-3">
           <label className="relative flex items-center">
             <Search className="pointer-events-none absolute left-3 h-4 w-4 text-fg-subtle" />
@@ -288,8 +338,70 @@ function Sidebar({
             ))
           )}
         </nav>
+    </div>
+  );
+}
+
+interface MobileNavTriggerProps {
+  totalFiltered: number;
+  totalAll: number;
+  onOpen: () => void;
+}
+
+function MobileNavTrigger({
+  totalFiltered,
+  totalAll,
+  onOpen,
+}: MobileNavTriggerProps) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-haspopup="dialog"
+      className="mb-8 flex w-full items-center gap-3 rounded-card border border-border bg-surface/40 px-4 py-3 text-left text-sm text-fg transition-colors hover:border-border-strong lg:hidden"
+    >
+      <Menu className="h-4.5 w-4.5 shrink-0 text-accent" />
+      <span className="font-medium">Browse tools</span>
+      <span className="ml-auto font-mono text-[11px] text-fg-subtle">
+        {totalFiltered === totalAll
+          ? `${totalAll} tools`
+          : `${totalFiltered} of ${totalAll}`}
+      </span>
+    </button>
+  );
+}
+
+interface MobileNavDrawerProps {
+  open: boolean;
+  onClose: () => void;
+  children: ReactNode;
+}
+
+function MobileNavDrawer({ open, onClose, children }: MobileNavDrawerProps) {
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true">
+      <button
+        type="button"
+        aria-label="Close tool list"
+        onClick={onClose}
+        className="absolute inset-0 bg-canvas/70 backdrop-blur-sm"
+      />
+      <div className="absolute inset-y-0 left-0 flex w-[88%] max-w-sm flex-col bg-canvas shadow-xl">
+        <div className="flex items-center justify-between border-b border-border px-4 py-3">
+          <p className="font-display text-base font-semibold">Tools</p>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-fg-subtle hover:bg-surface-2 hover:text-fg"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+        <div className="min-h-0 flex-1 p-3">{children}</div>
       </div>
-    </aside>
+    </div>
   );
 }
 
