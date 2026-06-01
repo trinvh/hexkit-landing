@@ -1,6 +1,7 @@
 name = "hexkit-landing"
 main = "src/worker/index.ts"
 compatibility_date = "2025-05-01"
+account_id = "5cb875e2cc98a7b1837b1d22ee06cbc1"
 
 # Static assets (the built Vite site) are served by the Worker via the
 # ASSETS binding. SPA-style fallback returns index.html for unknown paths,
