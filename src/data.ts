@@ -622,6 +622,22 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
         aka: ["Live HTML viewer"],
       },
       {
+        name: "HTTP client",
+        slug: "http-client",
+        description:
+          "Import a curl command, edit headers, query and body, send the request and inspect the response — offline-first, runs locally.",
+        keywords: [
+          "http client",
+          "rest client",
+          "api client",
+          "send http request",
+          "curl to request",
+          "postman alternative",
+        ],
+        aka: ["REST client", "API tester", "Postman alternative"],
+        // Screenshot not yet available.
+      },
+      {
         name: "X.509 inspector",
         slug: "x509-inspector",
         description:
