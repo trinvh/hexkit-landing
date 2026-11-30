@@ -95,7 +95,7 @@ function ToolPageView({ seo }: { seo: ToolSeo }) {
 
       {live && tool.screenshot && (
         <Section title="In the desktop app" eyebrow="// offline">
-          <Screenshot tool={seo.tool} />
+          <Screenshot tool={seo.tool} lazy />
         </Section>
       )}
 
@@ -207,7 +207,14 @@ function Breadcrumb({ name, category }: { name: string; category: string }) {
   );
 }
 
-function Screenshot({ tool }: { tool: ToolSeo["tool"] }) {
+function Screenshot({
+  tool,
+  lazy = false,
+}: {
+  tool: ToolSeo["tool"];
+  /** Below the fold (pages with a live embed): don't compete with the page. */
+  lazy?: boolean;
+}) {
   if (tool.screenshot) {
     return (
       <div className="grain overflow-hidden rounded-card border border-border bg-canvas shadow-2xl shadow-black/40">
@@ -216,6 +223,8 @@ function Screenshot({ tool }: { tool: ToolSeo["tool"] }) {
           alt={`${tool.name} running in Hexkit`}
           width={1280}
           height={720}
+          loading={lazy ? "lazy" : "eager"}
+          decoding="async"
           className="h-full w-full object-cover object-top"
         />
       </div>
