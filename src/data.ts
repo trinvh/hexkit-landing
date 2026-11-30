@@ -653,6 +653,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "X.509 certificate generator",
         slug: "self-signed-certificate-generator",
+        appTool: "x509-generator",
         description: "Mint test self-signed certificates with custom SANs and validity.",
         keywords: [
           "self signed certificate generator",
