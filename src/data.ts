@@ -25,6 +25,13 @@ export interface Tool {
   keywords: string[];
   /** Alternate names people search for (rendered as "also known as"). */
   aka?: string[];
+  /**
+   * Hexkit tool id (`src/tools/registry.ts` in the app repo) to embed live on
+   * the tool page via the web build at `/app/?embed=<id>`. Omit for tools that
+   * can't run in a browser or don't exist in the app yet. Registry ids are a
+   * cross-repo contract: rename one there and update it here.
+   */
+  appTool?: string;
   /** Path under `public/screenshots/`, when one exists. */
   screenshot?: string;
 }
@@ -49,6 +56,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "JSON formatter",
         slug: "json-formatter",
+        appTool: "json-format",
         description:
           "Pretty-print, validate and sort keys, with a JSONPath filter to grab subtrees.",
         keywords: [
@@ -65,6 +73,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "JSON minify",
         slug: "json-minifier",
+        appTool: "json-format",
         description:
           "Strip whitespace down to a single line for embedding in headers or env vars.",
         keywords: [
@@ -80,6 +89,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "YAML ↔ JSON",
         slug: "yaml-to-json",
+        appTool: "yaml-json",
         description:
           "Round-trip between YAML and JSON without losing comments or quoting.",
         keywords: [
@@ -95,6 +105,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "CSV ↔ JSON",
         slug: "csv-to-json",
+        appTool: "csv-json",
         description:
           "Convert CSV rows to JSON arrays of objects (and back), header-aware.",
         keywords: [
@@ -110,6 +121,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "SQL formatter",
         slug: "sql-formatter",
+        appTool: "sql-formatter",
         description: "Re-indent SQL statements using a dialect-agnostic tokenizer.",
         keywords: [
           "sql formatter",
@@ -124,6 +136,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "XML formatter",
         slug: "xml-formatter",
+        appTool: "xml-beautify",
         description: "Beautify or minify XML with an XPath filter for subtree extraction.",
         keywords: [
           "xml formatter",
@@ -138,6 +151,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "HTML → JSX",
         slug: "html-to-jsx",
+        appTool: "html-jsx",
         description:
           "Convert raw HTML to React-friendly JSX (className, self-closing tags, etc.).",
         keywords: [
@@ -152,6 +166,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "PHP array ↔ JSON",
         slug: "php-array-to-json",
+        appTool: "php-json",
         description:
           "Parse PHP's serialize() format and emit JSON, or go the other way.",
         keywords: [
@@ -166,6 +181,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "SVG → CSS",
         slug: "svg-to-css",
+        appTool: "svg-css",
         description:
           "Inline an SVG as a CSS background-image (URL-encoded data URI).",
         keywords: [
@@ -181,6 +197,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "JSON → Code",
         slug: "json-to-code",
+        appTool: "json-to-code",
         description:
           "Generate type definitions (TypeScript, Rust, Go, …) from a JSON sample.",
         keywords: [
@@ -202,6 +219,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Base64 string",
         slug: "base64-encode-decode",
+        appTool: "base64-string",
         description: "Encode and decode Base64 in URL-safe and standard alphabets.",
         keywords: [
           "base64 encode",
@@ -216,6 +234,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Base64 image",
         slug: "base64-image",
+        appTool: "base64-image",
         description: "Convert images to Base64 data URIs and preview them inline.",
         keywords: [
           "image to base64",
@@ -229,6 +248,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "URL encode / decode",
         slug: "url-encode-decode",
+        appTool: "url-encode",
         description: "Percent-encode arbitrary strings or decode them back.",
         keywords: [
           "url encode",
@@ -243,6 +263,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "URL parser",
         slug: "url-parser",
+        appTool: "url-parser",
         description:
           "Break a URL into scheme, host, path, query parameters and fragment.",
         keywords: [
@@ -258,6 +279,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Hex encode / decode",
         slug: "hex-to-text",
+        appTool: "hex-ascii",
         description: "Convert text ↔ hexadecimal bytes.",
         keywords: [
           "hex to text",
@@ -272,6 +294,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "HTML entities",
         slug: "html-entity-encode-decode",
+        appTool: "html-entity",
         description: "Escape or unescape HTML entities (&amp;, &lt;, &quot;, etc.).",
         keywords: [
           "html entity encode",
@@ -286,6 +309,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "JWT debugger",
         slug: "jwt-decoder",
+        appTool: "jwt-debugger",
         description:
           "Decode header + payload + signature, and verify HS256/384/512 signatures.",
         keywords: [
@@ -302,6 +326,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Backslash escape",
         slug: "backslash-escape",
+        appTool: "backslash-escape",
         description:
           "Escape or unescape control characters (tabs, newlines, quotes…).",
         keywords: [
@@ -317,6 +342,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Luhn checker",
         slug: "luhn-validator",
+        appTool: "luhn-checker",
         description:
           "Validate Luhn-checked numbers (credit cards, IMEI, ID numbers) and propose the correct check digit.",
         keywords: [
@@ -332,6 +358,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "BER-TLV / EMV decoder",
         slug: "tlv-decoder",
+        appTool: "tlv-decoder",
         description:
           "Parse EMV chip-card data into a nested tag tree with EMV tag names attached.",
         keywords: [
@@ -347,6 +374,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "X.509 certificate",
         slug: "x509-certificate-decoder",
+        appTool: "x509-decoder",
         description:
           "Decode PEM/DER certificates into issuer, subject, SANs, fingerprints and validity windows.",
         keywords: [
@@ -362,6 +390,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Base32 encode / decode",
         slug: "base32",
+        appTool: "base32",
         description: "Encode and decode Base32 (RFC 4648) online.",
         keywords: ["base32", "base32 encode", "base32 decode", "rfc 4648"],
         aka: ["Base32 converter"],
@@ -369,6 +398,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Base58 encode / decode",
         slug: "base58",
+        appTool: "base58",
         description: "Encode and decode Base58 (Bitcoin alphabet) online.",
         keywords: ["base58", "base58 encode", "base58 decode", "bitcoin base58"],
         aka: ["Base58 converter"],
@@ -376,6 +406,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Gzip compress / decompress",
         slug: "gzip",
+        appTool: "gzip",
         description: "Gzip-compress text to Base64 and decompress it back, offline.",
         keywords: ["gzip", "gzip compress", "gzip decompress", "gunzip online"],
         aka: ["Gzip tool", "Gunzip"],
@@ -389,6 +420,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Number base",
         slug: "number-base-converter",
+        appTool: "number-base",
         description:
           "Convert between binary, octal, decimal, hex and a custom base (2–36).",
         keywords: [
@@ -404,6 +436,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Unix time",
         slug: "unix-timestamp-converter",
+        appTool: "unix-time",
         description:
           "Convert between epochs (s / ms / µs / ns) and ISO / RFC 2822 / human dates.",
         keywords: [
@@ -419,6 +452,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Cron parser",
         slug: "cron-expression-parser",
+        appTool: "cron-parser",
         description: "Explain a cron expression in English and preview the next runs.",
         keywords: [
           "cron parser",
@@ -433,6 +467,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Case converter",
         slug: "case-converter",
+        appTool: "case-converter",
         description:
           "Re-case identifiers to camelCase, PascalCase, snake_case, kebab-case, CONSTANT, Title and more.",
         keywords: [
@@ -448,6 +483,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Color converter",
         slug: "color-converter",
+        appTool: "color-converter",
         description:
           "Convert HEX (incl. alpha), RGB(A), HSL(A), HSB, HWB and CMYK with a built-in picker.",
         keywords: [
@@ -463,6 +499,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "cURL → code",
         slug: "curl-to-code",
+        appTool: "curl-to-code",
         description:
           "Turn a curl command into idiomatic JavaScript / Python / Go / Rust HTTP code.",
         keywords: [
@@ -478,6 +515,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "chmod calculator",
         slug: "chmod-calculator",
+        appTool: "chmod-calculator",
         description: "Convert Unix file permissions between octal and symbolic notation.",
         keywords: ["chmod calculator", "octal permissions", "symbolic permissions", "unix file permissions"],
         aka: ["File permission calculator"],
@@ -485,6 +523,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "TOML ↔ JSON / YAML",
         slug: "toml-converter",
+        appTool: "toml-convert",
         description: "Convert between TOML, JSON, and YAML configuration formats.",
         keywords: ["toml to json", "json to toml", "toml to yaml", "toml converter"],
         aka: ["TOML converter"],
@@ -492,6 +531,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "HTML to Markdown",
         slug: "html-to-markdown",
+        appTool: "html-markdown",
         description: "Convert HTML into clean Markdown.",
         keywords: ["html to markdown", "convert html to markdown", "html markdown converter"],
         aka: ["HTML → Markdown converter"],
@@ -499,6 +539,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "docker run to docker-compose",
         slug: "docker-run-to-compose",
+        appTool: "docker-compose",
         description: "Convert a docker run command into a docker-compose YAML file.",
         keywords: ["docker run to compose", "docker run to docker-compose", "compose converter"],
         aka: ["docker-compose converter"],
@@ -506,6 +547,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "CIDR / subnet calculator",
         slug: "cidr-calculator",
+        appTool: "cidr-calculator",
         description: "Parse an IPv4 or IPv6 CIDR block into network, broadcast, range and host counts.",
         keywords: ["cidr calculator", "subnet calculator", "ip subnet", "cidr to range", "netmask calculator"],
         aka: ["Subnet calculator", "IP calculator"],
@@ -519,6 +561,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "UUID / ULID / Nano ID",
         slug: "uuid-generator",
+        appTool: "uuid-generator",
         description:
           "Generate UUID v4, UUID v7, ULID or Nano ID — single or batches, optionally lowercased.",
         keywords: [
@@ -535,6 +578,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Hash (MD5 → SHA-512)",
         slug: "hash-generator",
+        appTool: "hash-generator",
         description:
           "Compute MD5, SHA-1, SHA-256, SHA-384 and SHA-512 in one shot.",
         keywords: [
@@ -550,6 +594,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "HMAC",
         slug: "hmac-generator",
+        appTool: "hash-generator",
         description: "Keyed HMAC with the same set of algorithms.",
         keywords: [
           "hmac generator",
@@ -564,6 +609,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Random string",
         slug: "random-string-generator",
+        appTool: "random-string",
         description:
           "Crypto-grade random strings with selectable character classes and length.",
         keywords: [
@@ -578,6 +624,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Lorem ipsum",
         slug: "lorem-ipsum-generator",
+        appTool: "lorem-ipsum",
         description: "Generate placeholder words or paragraphs.",
         keywords: [
           "lorem ipsum generator",
@@ -591,6 +638,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "QR code",
         slug: "qr-code-generator",
+        appTool: "qr-code",
         description: "Render a QR code as SVG (downloadable) at multiple resolutions.",
         keywords: [
           "qr code generator",
@@ -617,6 +665,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Test credit card numbers",
         slug: "test-credit-card-generator",
+        appTool: "credit-card-generator",
         description:
           "Generate Luhn-valid TEST card numbers across Visa, Mastercard, Amex, Discover, JCB, Diners and UnionPay.",
         keywords: [
@@ -638,6 +687,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "RegExp tester",
         slug: "regex-tester",
+        appTool: "regexp-tester",
         description:
           "Live-test and replace with regex; shows captures and match offsets.",
         keywords: [
@@ -653,6 +703,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Markdown preview",
         slug: "markdown-preview",
+        appTool: "markdown-preview",
         description: "Side-by-side rendered preview with GitHub-flavoured Markdown.",
         keywords: [
           "markdown preview",
@@ -667,6 +718,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "HTML preview",
         slug: "html-preview",
+        appTool: "html-preview",
         description: "Render arbitrary HTML in a sandboxed iframe next to the source.",
         keywords: [
           "html preview",
@@ -696,6 +748,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "X.509 inspector",
         slug: "x509-inspector",
+        appTool: "x509-decoder",
         description:
           "Tree view of a certificate's fields, extensions and signature chain.",
         keywords: [
@@ -711,6 +764,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "QR reader",
         slug: "qr-code-reader",
+        appTool: "qr-code",
         description: "Drop a QR image and read the encoded payload.",
         keywords: [
           "qr code reader",
@@ -724,6 +778,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "String inspector",
         slug: "string-inspector",
+        appTool: "string-inspector",
         description: "Character, byte, word and line counts; codepoint breakdown.",
         keywords: [
           "string inspector",
@@ -738,6 +793,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "ID inspector",
         slug: "id-inspector",
+        appTool: "uuid-generator",
         description:
           "Detect the kind, version and variant of an ID (UUID, ULID, Nano ID, etc.).",
         keywords: [
@@ -759,6 +815,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Generate PGP key pair",
         slug: "pgp-key-generator",
+        appTool: "pgp-keygen",
         description:
           "Mint an Ed25519 + Curve25519 OpenPGP key pair, ASCII-armored, with an optional passphrase.",
         keywords: [
@@ -774,6 +831,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "PGP encrypt",
         slug: "pgp-encrypt",
+        appTool: "pgp-encrypt",
         description:
           "Encrypt a message to a recipient's OpenPGP public key (SEIPDv1 / AES-256).",
         keywords: [
@@ -789,6 +847,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "PGP decrypt",
         slug: "pgp-decrypt",
+        appTool: "pgp-decrypt",
         description: "Decrypt an ASCII-armored PGP message with your private key.",
         keywords: [
           "pgp decrypt",
@@ -803,6 +862,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "PGP sign",
         slug: "pgp-sign",
+        appTool: "pgp-sign",
         description:
           "Produce a detached, text-normalized OpenPGP signature over a message.",
         keywords: [
@@ -818,6 +878,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "PGP verify",
         slug: "pgp-verify",
+        appTool: "pgp-verify",
         description:
           "Verify a detached OpenPGP signature against the signer's public key.",
         keywords: [
@@ -833,6 +894,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "PGP encrypt and sign",
         slug: "pgp-encrypt-and-sign",
+        appTool: "pgp-encrypt-sign",
         description:
           "Encrypt to a recipient and sign with your key in one inline-signed message.",
         keywords: [
@@ -847,6 +909,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "PGP decrypt and verify",
         slug: "pgp-decrypt-and-verify",
+        appTool: "pgp-decrypt-verify",
         description:
           "Decrypt an inline-signed PGP message and verify the embedded signature in one step.",
         keywords: [
@@ -861,6 +924,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Password hash (bcrypt / Argon2)",
         slug: "password-hash",
+        appTool: "password-hash",
         description: "Hash and verify passwords with bcrypt or Argon2, fully offline.",
         keywords: ["bcrypt", "argon2", "password hash", "bcrypt generator", "verify password hash"],
         aka: ["bcrypt generator", "Argon2 hash"],
@@ -868,6 +932,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "AES encrypt / decrypt",
         slug: "aes-encrypt-decrypt",
+        appTool: "aes-encrypt",
         description: "Password-based AES-256-GCM text encryption and decryption.",
         keywords: ["aes encrypt", "aes decrypt", "aes-256-gcm", "encrypt text online", "symmetric encryption"],
         aka: ["AES text encryption"],
@@ -875,6 +940,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "TOTP / 2FA authenticator",
         slug: "totp-generator",
+        appTool: "totp",
         description: "Generate time-based one-time passwords (RFC 6238) and otpauth QR codes offline.",
         keywords: ["totp generator", "2fa code", "authenticator", "one time password", "otpauth qr"],
         aka: ["2FA generator", "Authenticator app"],
@@ -882,6 +948,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "JWT signer",
         slug: "jwt-signer",
+        appTool: "jwt-signer",
         description: "Sign a JSON Web Token with HS256/384/512.",
         keywords: ["jwt signer", "sign jwt", "create jwt", "jwt encoder", "hs256 jwt"],
         aka: ["JWT encoder", "JWT generator"],
@@ -895,6 +962,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Text diff",
         slug: "text-diff",
+        appTool: "text-diff",
         description:
           "Line-by-line diff with optional JSON / XML normalisation and key sorting.",
         keywords: [
@@ -910,6 +978,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "Line sort / dedupe / trim",
         slug: "line-sort-dedupe",
+        appTool: "line-tools",
         description: "Sort, reverse, dedupe and trim lines in one pass.",
         keywords: [
           "sort lines",
@@ -924,6 +993,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "CSS / SCSS / Less beautify",
         slug: "css-formatter",
+        appTool: "css-beautify",
         description: "Beautify or minify CSS, SCSS and Less from one input.",
         keywords: [
           "css formatter",
@@ -938,6 +1008,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "HTML beautify / minify",
         slug: "html-formatter",
+        appTool: "html-beautify",
         description: "Re-indent HTML or strip whitespace, comment-preserving.",
         keywords: [
           "html formatter",
@@ -952,6 +1023,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "XML beautify / minify",
         slug: "xml-beautify-minify",
+        appTool: "xml-beautify",
         description: "Re-indent or compact XML, comment-aware.",
         keywords: [
           "xml beautifier",
@@ -965,6 +1037,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: "JS minify",
         slug: "js-minifier",
+        appTool: "js-minify",
         description: "Quickly minify JavaScript snippets without setting up a bundler.",
         keywords: [
           "javascript minifier",

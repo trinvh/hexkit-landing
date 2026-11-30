@@ -36,7 +36,8 @@ Run `make help` to list everything. The common ones:
 | `make install`    | Install dependencies                                    |
 | `make dev`        | Start the Vite dev server                               |
 | `make build`      | Type-check and build the static site to `dist/`         |
-| `make preview`    | Build, then preview the production bundle locally        |
+| `make site`       | Build the landing + the Hexkit web app into `dist/app`  |
+| `make preview`    | Build everything and serve it via `wrangler dev` (:8787) |
 | `make typecheck`  | Run the TypeScript type checker                         |
 | `make deploy`     | Build and deploy to Cloudflare                          |
 | `make deploy-dry` | Build and validate the deploy without publishing        |
@@ -48,12 +49,23 @@ Run `make help` to list everything. The common ones:
 2. Authenticate once: `pnpm exec wrangler login`
 3. Deploy: `make deploy`
 
-`make deploy` builds the site to `dist/` and runs `wrangler deploy`, which
+`make deploy` builds the site to `dist/` (including the Hexkit web app at
+`/app`, built from the app repo at `HEXKIT_DIR`, default `../hexkit-devutils`)
+and runs `wrangler deploy`, which
 uploads both the Worker (`src/worker/index.ts`) and the static assets. The
 Worker name and asset binding live in [`wrangler.toml`](./wrangler.toml).
 
 To attach a custom domain, add the zone in your Cloudflare account and
 uncomment the `[[routes]]` block in `wrangler.toml`.
+
+## Live tools on tool pages
+
+Tool pages with an `appTool` id in `src/data.ts` embed that tool from the
+Hexkit web app (`/app?embed=<id>`) in an iframe right under the H1. The
+iframe loads after the page's `load` event, inside a fixed-height placeholder,
+so it doesn't affect LCP or CLS. Everything runs in the visitor's browser via
+WebAssembly; no data is sent anywhere. See `docs/web-version.md` in the app
+repo.
 
 ## SEO & prerendering
 

@@ -2,9 +2,11 @@
 # Override the package manager with: make <target> PM=npm
 
 PM ?= pnpm
+# Checkout of the Hexkit app repo, whose web build is served at /app/.
+HEXKIT_DIR ?= ../hexkit-devutils
 
 .DEFAULT_GOAL := help
-.PHONY: help install dev build preview typecheck deploy deploy-dry clean
+.PHONY: help install dev build app-bundle app site preview typecheck deploy deploy-dry clean
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
@@ -19,16 +21,24 @@ dev: ## Start the Vite dev server
 build: ## Type-check and build the static site to dist/
 	$(PM) run build
 
-preview: build ## Build, then preview the production bundle locally
-	$(PM) run preview
+app-bundle: ## Build the Hexkit web app in HEXKIT_DIR (wasm + vite --mode web)
+	$(MAKE) -C $(HEXKIT_DIR) web-bundle
+
+app: ## Copy HEXKIT_DIR/dist-web into dist/app (run after build)
+	HEXKIT_DIR=$(HEXKIT_DIR) node scripts/copy-app.mjs
+
+site: build app-bundle app ## Build the landing site with the web app at /app/
+
+preview: site ## Build everything and serve it like Cloudflare at http://localhost:8787
+	$(PM) exec wrangler dev --local --port 8787
 
 typecheck: ## Run the TypeScript type checker
 	$(PM) run typecheck
 
-deploy: build ## Build and deploy to Cloudflare (requires `wrangler login`)
+deploy: site ## Build and deploy to Cloudflare (requires `wrangler login`)
 	$(PM) exec wrangler deploy
 
-deploy-dry: build ## Build and validate the deploy without publishing
+deploy-dry: site ## Build and validate the deploy without publishing
 	$(PM) exec wrangler deploy --dry-run
 
 clean: ## Remove build output and local caches

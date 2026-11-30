@@ -16,6 +16,7 @@ import {
 } from "../lib/seo";
 import { useHead } from "../lib/useHead";
 import { Pill } from "../lib/shared";
+import { ToolEmbed } from "../components/ToolEmbed";
 
 export function ToolPage() {
   const { slug = "" } = useParams();
@@ -28,50 +29,59 @@ function ToolPageView({ seo }: { seo: ToolSeo }) {
   useHead(seo);
   const { tool, category } = seo;
   const Icon = category.icon;
+  // With a live embed, the tool itself is the hero; the screenshot moves down.
+  const live = Boolean(tool.appTool);
 
   return (
     <article className="mx-auto max-w-5xl px-5 py-10 lg:py-14">
       <Breadcrumb name={tool.name} category={category.name} />
 
-      <header className="mt-6 grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+      <header
+        className={
+          live
+            ? "mt-6"
+            : "mt-6 grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr]"
+        }
+      >
         <div>
           <Pill>
             <Icon className="h-3.5 w-3.5 text-accent" />
             {category.name}
           </Pill>
-          <h1 className="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl">
+          <h1
+            className={
+              live
+                ? "mt-4 font-display text-3xl font-bold leading-[1.08] tracking-tight sm:text-4xl"
+                : "mt-5 font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl"
+            }
+          >
             {tool.name}
           </h1>
-          <p className="mt-4 max-w-xl text-lg text-fg-muted">{tool.description}</p>
+          <p
+            className={
+              live
+                ? "mt-3 max-w-3xl text-fg-muted"
+                : "mt-4 max-w-xl text-lg text-fg-muted"
+            }
+          >
+            {tool.description}
+          </p>
           {tool.aka && tool.aka.length > 0 && (
             <p className="mt-3 text-sm text-fg-subtle">
               Also known as: {tool.aka.join(", ")}.
             </p>
           )}
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <a
-              href={RELEASES_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 rounded-xl bg-accent px-5 py-3 font-medium text-accent-fg transition-colors hover:bg-accent-hover"
-            >
-              <MonitorDown className="h-4.5 w-4.5" />
-              Get {tool.name} free
-            </a>
-            <Link
-              to={TOOLS_PATH}
-              className="flex items-center gap-2 rounded-xl border border-border px-5 py-3 font-medium text-fg transition-colors hover:border-border-strong"
-            >
-              All tools
-            </Link>
-          </div>
-          <p className="mt-4 flex items-center gap-2 font-mono text-xs text-fg-subtle">
-            <WifiOff className="h-3.5 w-3.5 text-accent" />
-            100% offline · macOS, Windows & Linux · free for personal use
-          </p>
+          {!live && <Cta name={tool.name} />}
         </div>
-        <Screenshot tool={seo.tool} />
+        {!live && <Screenshot tool={seo.tool} />}
       </header>
+
+      {tool.appTool && (
+        <>
+          <ToolEmbed appTool={tool.appTool} name={tool.name} />
+          <Cta name={tool.name} />
+        </>
+      )}
 
       <Section title="What it does" eyebrow="// overview">
         <div className="max-w-3xl space-y-4 text-fg-muted">
@@ -82,6 +92,12 @@ function ToolPageView({ seo }: { seo: ToolSeo }) {
           ))}
         </div>
       </Section>
+
+      {live && tool.screenshot && (
+        <Section title="In the desktop app" eyebrow="// offline">
+          <Screenshot tool={seo.tool} />
+        </Section>
+      )}
 
       <Section title={`How to use ${tool.name}`} eyebrow="// steps">
         <ol className="max-w-3xl space-y-4">
@@ -135,6 +151,34 @@ function ToolPageView({ seo }: { seo: ToolSeo }) {
 
       <BottomCta name={tool.name} />
     </article>
+  );
+}
+
+function Cta({ name }: { name: string }) {
+  return (
+    <>
+      <div className="mt-7 flex flex-wrap items-center gap-3">
+        <a
+          href={RELEASES_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center gap-2 rounded-xl bg-accent px-5 py-3 font-medium text-accent-fg transition-colors hover:bg-accent-hover"
+        >
+          <MonitorDown className="h-4.5 w-4.5" />
+          Get {name} free
+        </a>
+        <Link
+          to={TOOLS_PATH}
+          className="flex items-center gap-2 rounded-xl border border-border px-5 py-3 font-medium text-fg transition-colors hover:border-border-strong"
+        >
+          All tools
+        </Link>
+      </div>
+      <p className="mt-4 flex items-center gap-2 font-mono text-xs text-fg-subtle">
+        <WifiOff className="h-3.5 w-3.5 text-accent" />
+        100% offline · macOS, Windows & Linux · free for personal use
+      </p>
+    </>
   );
 }
 
@@ -244,7 +288,8 @@ function BottomCta({ name }: { name: string }) {
 function NotFound() {
   useHead({
     title: "Tool not found | Hexkit",
-    description: "That tool doesn't exist. Browse the full Hexkit toolbox instead.",
+    description:
+      "That tool doesn't exist. Browse the full Hexkit toolbox instead.",
     canonical: "https://hexkit.apps.trinvh.com/tools",
     ogImage: "https://hexkit.apps.trinvh.com/screenshots/json-formatter.png",
     ogType: "website",
