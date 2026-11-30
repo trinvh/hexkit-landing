@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 // URLs and counts live in seo.ts (the single source of truth shared with the
 // prerender); re-export them here so existing imports keep working.
-export { GITHUB_URL, RELEASES_URL } from "./seo";
+export { GITHUB_URL, RELEASES_URL, WEB_APP_PATH } from "./seo";
 import { TOOL_TOTAL } from "./seo";
 
 /** Display string for the tool count, e.g. "50+". */

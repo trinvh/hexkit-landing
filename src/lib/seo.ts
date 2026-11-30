@@ -18,6 +18,8 @@ export const SITE_URL = "https://hexkit.apps.trinvh.com";
 export const SITE_NAME = "Hexkit";
 export const GITHUB_URL = "https://github.com/trinvh/hexkit";
 export const RELEASES_URL = `${GITHUB_URL}/releases`;
+/** The Hexkit web app (built in the app repo, copied to dist/app by `make app`). */
+export const WEB_APP_PATH = "/app";
 
 export interface ToolEntry {
   tool: Tool;

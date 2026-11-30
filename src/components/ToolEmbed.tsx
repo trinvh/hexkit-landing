@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { MonitorDown, ShieldCheck } from "lucide-react";
-import { RELEASES_URL } from "../lib/seo";
+import { RELEASES_URL, WEB_APP_PATH } from "../lib/seo";
 
 interface ToolEmbedProps {
   /** Hexkit registry id, e.g. "unix-time". */
@@ -23,7 +23,7 @@ export function ToolEmbed({ appTool, name }: ToolEmbedProps) {
 
   useEffect(() => {
     // `/app`, not `/app/`: the Worker's drop-trailing-slash would redirect.
-    const url = `/app?embed=${encodeURIComponent(appTool)}&theme=dark`;
+    const url = `${WEB_APP_PATH}?embed=${encodeURIComponent(appTool)}&theme=dark`;
     let started = false;
     let cancelled = false;
     const start = () => {

@@ -1,7 +1,13 @@
 import { useEffect } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { MonitorDown } from "lucide-react";
-import { GITHUB_URL, GithubMark, RELEASES_URL, Wordmark } from "../lib/shared";
+import { Globe, MonitorDown } from "lucide-react";
+import {
+  GITHUB_URL,
+  GithubMark,
+  RELEASES_URL,
+  WEB_APP_PATH,
+  Wordmark,
+} from "../lib/shared";
 
 const NAV_LINKS: { label: string; to: string }[] = [
   { label: "Features", to: "/#features" },
@@ -79,6 +85,15 @@ function Nav() {
           >
             <GithubMark className="h-4 w-4" />
             GitHub
+          </a>
+          {/* A plain link, not <Link>: /app is a separate app, not a route here. */}
+          <a
+            href={WEB_APP_PATH}
+            className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm text-fg transition-colors hover:border-border-strong"
+          >
+            <Globe className="h-4 w-4 text-accent" />
+            <span className="sm:hidden">Online</span>
+            <span className="hidden sm:inline">Free online version</span>
           </a>
           <a
             href={RELEASES_URL}

@@ -8,6 +8,7 @@ import {
   WifiOff,
   Check,
   ArrowRight,
+  Globe,
 } from "lucide-react";
 import { TOOL_CATEGORIES, FEATURES } from "../data";
 import {
@@ -17,6 +18,7 @@ import {
   Pill,
   RELEASES_URL,
   TOOL_COUNT,
+  WEB_APP_PATH,
 } from "../lib/shared";
 import { homeMeta, toolPath } from "../lib/seo";
 import { useHead } from "../lib/useHead";
@@ -111,7 +113,10 @@ function AppMock() {
 
 function Hero() {
   return (
-    <section id="top" className="relative mx-auto max-w-6xl px-5 pb-20 pt-16 sm:pt-24">
+    <section
+      id="top"
+      className="relative mx-auto max-w-6xl px-5 pb-20 pt-16 sm:pt-24"
+    >
       <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
           <Pill>
@@ -121,8 +126,7 @@ function Hero() {
           <h1 className="mt-6 font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
             The developer toolbox
             <br />
-            that never{" "}
-            <span className="text-accent">phones home</span>.
+            that never <span className="text-accent">phones home</span>.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-fg-muted">
             {TOOL_COUNT} everyday utilities — JSON, JWT, hashing, converters,
@@ -138,6 +142,13 @@ function Hero() {
             >
               <Apple className="h-4.5 w-4.5" />
               Download for free
+            </a>
+            <a
+              href={WEB_APP_PATH}
+              className="flex items-center gap-2 rounded-xl border border-border px-5 py-3 font-medium text-fg transition-colors hover:border-border-strong"
+            >
+              <Globe className="h-4.5 w-4.5 text-accent" />
+              Free online version
             </a>
             <a
               href={GITHUB_URL}
@@ -173,7 +184,9 @@ function Features() {
           <article
             key={f.title}
             className={`grain group rounded-card border border-border bg-surface/50 p-6 transition-colors hover:border-border-strong hover:bg-surface ${
-              f.span ? "md:col-span-2 lg:row-span-2 lg:flex lg:flex-col lg:justify-between" : ""
+              f.span
+                ? "md:col-span-2 lg:row-span-2 lg:flex lg:flex-col lg:justify-between"
+                : ""
             }`}
           >
             <h3
@@ -405,9 +418,9 @@ function CliCard() {
           A `hexkit` you can pipe into.
         </h3>
         <p className="mt-3 text-fg-muted">
-          The same tools that run in the app are exposed as a single CLI
-          binary, so you can script JSON pretty-prints, generate hashes from
-          a Makefile, or wire the{" "}
+          The same tools that run in the app are exposed as a single CLI binary,
+          so you can script JSON pretty-prints, generate hashes from a Makefile,
+          or wire the{" "}
           <a
             className="text-fg underline decoration-fg-subtle decoration-dotted underline-offset-4 hover:decoration-fg"
             href={`${GITHUB_URL}/tree/main`}
